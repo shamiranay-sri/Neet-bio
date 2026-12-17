@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEET Biology Mock Test</title>
+<meta name="claude:search" content="A NEET Biology mock test with a 2 hour 30 minute countdown timer. Covers Anatomy of Flowering Plants, Excretion and Plant Kingdom. Scores with +4 for correct, -1 for wrong, 0 for unanswered, then explains every wrong answer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2233;--mut:#667;--pri:#4f46e5;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--bd:#dde1ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1c2030;--tx:#e8eaf3;--mut:#9aa0b8;--bd:#2f3550;--pri:#818cf8}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1c2030;--tx:#e8eaf3;--mut:#9aa0b8;--bd:#2f3550;--pri:#818cf8}
+*{box-sizing:border-box}html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px}
+h1{margin:0 0 6px;font-size:1.6rem}h2{margin:0 0 8px;font-size:1.2rem}
+.mut{color:var(--mut)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 16px}
+button.p{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:600}
+button.d{background:var(--bad);color:#fff;border-color:var(--bad);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.note{font-size:1.05rem;font-style:italic;border-left:4px solid var(--pri);padding:8px 14px;margin:14px 0}
+ul.rules{padding-left:20px;margin:8px 0 16px}
+input[type=text]{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%;max-width:320px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+.timer{font:700 1.4rem ui-monospace,Menlo,monospace}.timer.low{color:var(--bad)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{padding:6px 12px;font-size:.9rem}.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:8px 0;padding:12px}
+.opt.sel{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,transparent)}
+.opt b{min-width:22px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.pal button{padding:6px 0;font-size:.85rem}
+.pal .ans{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pal .cur{outline:3px solid var(--pri)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.stat{border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.5rem}
+.big{font-size:2.4rem;font-weight:800}
+.rv{border-left:5px solid var(--bd)}.rv.c{border-color:var(--ok)}.rv.w{border-color:var(--bad)}.rv.u{border-color:var(--warn)}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff;margin-right:6px}
+.tag.c{background:var(--ok)}.tag.w{background:var(--bad)}.tag.u{background:var(--warn)}
+.ex{background:var(--bg);border-radius:10px;padding:10px;margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .card{max-width:420px;margin:0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="intro" class="card">
+  <h1>NEET Biology Mock Test</h1>
+  <p class="mut">Anatomy of Flowering Plants · Excretory Products · Plant Kingdom</p>
+  <div class="note">I’m sorry I’m hard on you, but I know you can do this. Show me who you are, and show this world who you are. All the best. I always love you. ❤️</div>
+  <p><input type="text" id="nm" placeholder="Your name (optional)"></p>
+  <button class="p" id="startBtn">Start Test</button>
+</div>
+
+<div id="test" class="hide">
+  <div class="top">
+    <div><b id="who"></b><div class="mut" id="prog"></div></div>
+    <div class="timer" id="tm">02:30:00</div>
+    <button class="p" id="subTop">Submit</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="card" id="qcard"></div>
+  <div class="card"><h2>Question palette</h2><div class="pal" id="pal"></div></div>
+</div>
+
+<div id="result" class="hide"></div>
+</div>
+
+<div class="modal hide" id="modal"><div class="card">
+  <h2>Submit test?</h2>
+  <p id="mtxt"></p>
+  <div class="nav"><button id="mno">Go back</button><button class="d" id="myes">Yes, submit</button></div>
+</div></div>
+
+<script>
+// Compact data: s = section, q = question, o = options, a = correct index (0-3), e = explanation
+var SECTIONS=["Anatomy of Flowering Plants","Excretion","Plant Kingdom"];
+var Q=[
+{s:0,q:"Which of the following statements regarding meristematic tissues is incorrect?",o:["Cells are compactly arranged without intercellular spaces.","Cells possess dense cytoplasm and prominent nuclei.","Vacuoles are generally large and well-developed.","Cells have the capacity to divide continuously."],a:2,e:"Meristematic cells have dense cytoplasm and very small or absent vacuoles. Large vacuoles are a feature of mature permanent cells."},
+{s:0,q:"A plant increases in length due to the activity of:",o:["Lateral meristem","Apical meristem","Cork cambium","Vascular cambium"],a:1,e:"Apical meristems at root and shoot tips cause primary growth, which increases length. Lateral meristems increase girth."},
+{s:0,q:"Which of the following meristems is responsible for the formation of cork?",o:["Apical meristem","Intercalary meristem","Phellogen","Procambium"],a:2,e:"Phellogen (cork cambium) cuts off phellem (cork) outward and phelloderm inward."},
+{s:0,q:"Which of the following is NOT a characteristic feature of collenchyma?",o:["Living cells","Uneven thickening at the corners","Presence of lignified secondary walls","Mechanical support to growing plant parts"],a:2,e:"Collenchyma has unevenly thickened walls made of cellulose, hemicellulose and pectin. It is not lignified. Lignified walls belong to sclerenchyma."},
+{s:0,q:"The tissue responsible for flexibility and mechanical support in young dicot stems is:",o:["Sclerenchyma","Collenchyma","Parenchyma","Xylem"],a:1,e:"Collenchyma is living and flexible, so it supports growing parts like young stems and petioles. Sclerenchyma is rigid and dead."},
+{s:1,q:"Which of the following nitrogenous wastes requires the maximum amount of water for elimination?",o:["Uric acid","Urea","Ammonia","Creatinine"],a:2,e:"Ammonia is highly toxic and very soluble, so it must be diluted with a lot of water. Urea needs moderate water and uric acid the least."},
+{s:1,q:"Which of the following animals is correctly matched with its major nitrogenous waste?",o:["Birds – Urea","Mammals – Uric acid","Bony fishes – Ammonia","Adult amphibians – Uric acid"],a:2,e:"Bony fishes are ammonotelic. Birds are uricotelic, mammals and adult amphibians are ureotelic."},
+{s:1,q:"Uricotelic animals are capable of conserving water because:",o:["Uric acid is highly soluble in water.","Uric acid is excreted as a semi-solid paste.","Uric acid requires large quantities of water for elimination.","Uric acid is converted into ammonia before excretion."],a:1,e:"Uric acid is poorly soluble and is excreted as a pellet or paste with very little water loss."},
+{s:1,q:"Which of the following is an example of a ureotelic animal?",o:["Pigeon","Cockroach","Human","Lizard"],a:2,e:"Humans excrete mainly urea. Pigeon, cockroach and lizard are uricotelic."},
+{s:1,q:"Which of the following is NOT an excretory organ in humans?",o:["Kidney","Lungs","Skin","Pancreas"],a:3,e:"Kidneys, lungs (CO₂) and skin (sweat) remove wastes. The pancreas is a digestive and endocrine gland."},
+{s:2,q:"Which of the following characteristics is common to all members of the plant kingdom?",o:["Presence of vascular tissues","Presence of chlorophyll in every life stage","Presence of a cellulosic cell wall in typical plant cells","Presence of seeds"],a:2,e:"Plant cells typically have cellulosic walls. Algae and bryophytes lack vascular tissue and seeds, and some stages are non-green."},
+{s:2,q:"The classification of plants into algae, bryophytes, pteridophytes, gymnosperms and angiosperms is primarily based on:",o:["Habitat alone","Presence or absence of differentiated plant bodies and reproductive structures","Colour of the plant","Mode of nutrition alone"],a:1,e:"The groups differ in body organisation, vascular tissue and seed or flower presence, not just habitat or colour."},
+{s:2,q:"Which of the following groups represents the simplest plant forms in the traditional classification?",o:["Gymnosperms","Angiosperms","Algae","Pteridophytes"],a:2,e:"Algae are thalloid, with no true root, stem or leaf, so they are the simplest."},
+{s:2,q:"Which of the following is correctly matched?",o:["Chlorophyceae – Brown algae","Phaeophyceae – Brown algae","Rhodophyceae – Green algae","Chlorophyceae – Red algae"],a:1,e:"Chlorophyceae = green, Phaeophyceae = brown, Rhodophyceae = red algae."},
+{s:2,q:"The reserve food material in Chlorophyceae is:",o:["Laminarin","Floridean starch","Starch","Mannitol"],a:2,e:"Green algae store starch. Laminarin and mannitol are in brown algae, and floridean starch is in red algae."}
+];
+var N=Q.length,TOTAL=150*60,L="ABCD";
+var ans=[],cur=0,sec=0,end=0,tick=null,done=false,vis={};
+function $(i){return document.getElementById(i)}
+function show(id){["intro","test","result"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+
+$("startBtn").onclick=function(){
+  var n=$("nm").value.trim();$("who").textContent=n||"Candidate";
+  ans=Q.map(function(){return null});cur=0;sec=0;done=false;vis={0:1};
+  end=Date.now()+TOTAL*1000;show("test");render();
+  tick=setInterval(clock,500);clock();window.scrollTo(0,0);
+};
+function clock(){
+  var r=Math.max(0,Math.round((end-Date.now())/1000));
+  var h=Math.floor(r/3600),m=Math.floor(r%3600/60),s=r%60;
+  var t=$("tm");t.textContent=[h,m,s].map(function(v){return String(v).padStart(2,"0")}).join(":");
+  t.classList.toggle("low",r<600);
+  if(r<=0&&!done){finish()}
+}
+function render(){
+  var tabs=$("tabs");tabs.innerHTML="";
+  SECTIONS.forEach(function(nm,i){
+    var b=document.createElement("button");b.textContent=nm;b.className=Q[cur].s===i?"on":"";
+    b.onclick=function(){var f=Q.findIndex(function(q){return q.s===i});if(f>-1){go(f)}};tabs.appendChild(b);
+  });
+  var q=Q[cur],c=$("qcard");
+  var h='<div class="mut">Question '+(cur+1)+' of '+N+' · '+SECTIONS[q.s]+'</div><h2 style="margin-top:8px"></h2>';
+  c.innerHTML=h;c.querySelector("h2").textContent=q.q;
+  q.o.forEach(function(t,i){
+    var b=document.createElement("button");b.className="opt"+(ans[cur]===i?" sel":"");
+    b.innerHTML="<b>"+L[i]+")</b><span></span>";b.lastChild.textContent=t;
+    b.onclick=function(){ans[cur]=i;render()};c.appendChild(b);
+  });
+  var nv=document.createElement("div");nv.className="nav";
+  nv.innerHTML='<button id="pv">← Previous</button><button id="cl">Clear</button><button class="p" id="nx">Next →</button>';
+  c.appendChild(nv);
+  $("pv").disabled=cur===0;$("nx").disabled=cur===N-1;
+  $("pv").onclick=function(){go(cur-1)};$("nx").onclick=function(){go(cur+1)};
+  $("cl").onclick=function(){ans[cur]=null;render()};
+  var p=$("pal");p.innerHTML="";
+  Q.forEach(function(_,i){
+    var b=document.createElement("button");b.textContent=i+1;
+    b.className=(ans[i]!==null?"ans ":"")+(i===cur?"cur":"");
+    b.onclick=function(){go(i)};p.appendChild(b);
+  });
+  var a=ans.filter(function(x){return x!==null}).length;
+  $("prog").textContent="Answered "+a+" / "+N;
+}
+function go(i){cur=i;vis[i]=1;render();window.scrollTo(0,0)}
+
+function ask(){
+  var a=ans.filter(function(x){return x!==null}).length;
+  $("mtxt").textContent="You have answered "+a+" of "+N+" questions. "+(N-a)+" are unanswered. You can’t change answers after submitting.";
+  $("modal").classList.remove("hide");
+}
+$("subTop").onclick=ask;$("mno").onclick=function(){$("modal").classList.add("hide")};
+$("myes").onclick=function(){$("modal").classList.add("hide");finish()};
+
+function finish(){
+  if(done)return;done=true;clearInterval(tick);
+  var c=0,w=0,u=0;
+  Q.forEach(function(q,i){if(ans[i]===null)u++;else if(ans[i]===q.a)c++;else w++});
+  var score=c*4-w,max=N*4;
+  var r=$("result");
+  r.innerHTML='<div class="card" style="text-align:center"><h1>Your Result</h1><div class="mut">'+$("who").textContent+'</div>'
+   +'<div class="big">'+score+' / '+max+'</div>'
+   +'<div class="stats"><div class="stat"><b style="color:var(--ok)">'+c+'</b>Correct (+'+c*4+')</div>'
+   +'<div class="stat"><b style="color:var(--bad)">'+w+'</b>Wrong (−'+w+')</div>'
+   +'<div class="stat"><b style="color:var(--warn)">'+u+'</b>Unanswered (0)</div></div>'
+   +'<div class="mut">Marking: +4 correct, −1 wrong, 0 unanswered</div></div>'
+   +'<div class="tabs" id="flt"></div><div id="rv"></div>'
+   +'<div class="nav"><button class="p" id="again">Take the test again</button></div>';
+  show("result");window.scrollTo(0,0);
+  var mode="w";
+  function draw(){
+    var f=$("flt");f.innerHTML="";
+    [["w","Wrong ("+w+")"],["u","Unanswered ("+u+")"],["c","Correct ("+c+")"],["all","All"]].forEach(function(m){
+      var b=document.createElement("button");b.textContent=m[1];b.className=mode===m[0]?"on":"";
+      b.onclick=function(){mode=m[0];draw()};f.appendChild(b);
+    });
+    var box=$("rv");box.innerHTML="";var n=0;
+    Q.forEach(function(q,i){
+      var st=ans[i]===null?"u":(ans[i]===q.a?"c":"w");
+      if(mode!=="all"&&mode!==st)return;n++;
+      var d=document.createElement("div");d.className="card rv "+st;
+      var lab={c:"Correct +4",w:"Wrong −1",u:"Unanswered 0"}[st];
+      d.innerHTML='<div><span class="tag '+st+'">'+lab+'</span><span class="mut">Q'+(i+1)+' · '+SECTIONS[q.s]+'</span></div><p style="font-weight:600"></p><div class="y"></div><div class="k"></div><div class="ex"></div>';
+      d.querySelector("p").textContent=q.q;
+      d.querySelector(".y").textContent="Your answer: "+(ans[i]===null?"Not answered":L[ans[i]]+") "+q.o[ans[i]]);
+      d.querySelector(".k").textContent="Correct answer: "+L[q.a]+") "+q.o[q.a];
+      d.querySelector(".ex").textContent="Explanation: "+q.e;
+      box.appendChild(d);
+    });
+    if(!n){box.innerHTML='<div class="card mut">Nothing to show here.</div>'}
+  }
+  draw();
+  $("again").onclick=function(){show("intro");window.scrollTo(0,0)};
+}
+</script>
+</body>
+</html>
